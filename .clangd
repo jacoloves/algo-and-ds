@@ -1,0 +1,4 @@
+# clangd 用の設定: このリポジトリの単体 .cc ファイルに適用される
+CompileFlags:
+  Compiler: /usr/bin/clang++    # 使うコンパイラ(--query-driver と対応)
+  Add: [-std=c++20, -Wall, -Wextra]
