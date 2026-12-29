@@ -1,4 +1,3 @@
-import Control.Monad (filterM, replicateM_)
 import Data.Array.IO (IOUArray, newArray, readArray, writeArray)
 
 data UnionFind = UnionFind
@@ -43,18 +42,18 @@ unite uf x y = do
 size :: UnionFind -> Int -> IO Int
 size uf x = root uf x >>= readArray (siz uf)
 
-getInts :: IO [Int]
-getInts = map read . words <$> getLine
+printBool :: Bool -> IO ()
+printBool = print . fromEnum
 
 main :: IO ()
 main = do
-  [n, m] <- getInts
-  uf <- newUnionFind n
+  uf <- newUnionFind 7
 
-  replicateM_ m $ do
-    [a, b] <- getInts
-    _ <- unite uf a b
-    return ()
+  _ <- unite uf 1 2
+  _ <- unite uf 2 3
+  _ <- unite uf 5 6
+  isSame uf 1 3 >>= printBool
+  isSame uf 2 5 >>= printBool
 
-  roots <- filterM (\x -> (== x) <$> root uf x) [0 .. n - 1]
-  print (length roots)
+  _ <- unite uf 1 6
+  isSame uf 2 5 >>= printBool
