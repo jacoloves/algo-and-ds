@@ -20,7 +20,7 @@ int main() {
   multiset<int> ys;
   int count = 0;
   int i = 0;
-  for (int j = 0; i < N; j++) {
+  for (int j = 0; j < N; j++) {
     while (i < N && red[i].first < blue[j].first) {
       ys.insert(red[i].second);
       i++;
@@ -34,6 +34,6 @@ int main() {
     count++;
   }
 
-  count << count << endl;
+  cout << count << endl;
   return 0;
 }

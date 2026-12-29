@@ -1,6 +1,5 @@
 import Data.Array (Array, accumArray, (!))
 import Data.Array.IO (IOUArray, newArray, newListArray, readArray, writeArray)
-import Data.Array.IO.Internals (IOUArray (IOUArray))
 import Data.Array.Unboxed (UArray, listArray)
 import Data.Array.Unboxed qualified as U
 import Data.Bits (xor)
@@ -46,6 +45,7 @@ dfs net seen t v f
             writeArray (cap net) e (c - got)
             back <- readArray (cap net) (e `xor` 1)
             writeArray (cap net) (e `xor` 1) (back + got)
+            return got
           else try es
 
 macFlow :: Network -> Int -> Int -> Int -> IO Int

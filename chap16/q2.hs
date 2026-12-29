@@ -1,7 +1,6 @@
 import Control.Monad (replicateM)
 import Data.Array (Array, accumArray, (!))
 import Data.Array.IO (IOUArray, newArray, newListArray, readArray, writeArray)
-import Data.Array.IO.Internals (IOUArray (IOUArray))
 import Data.Array.Unboxed (UArray, listArray)
 import Data.Array.Unboxed qualified as U
 import Data.Bits (xor)
@@ -32,7 +31,7 @@ dijkstra n arcs s = go (Set.singleton (0, s)) (Map.singleton s 0)
 
 data Network = Network
   { adj :: Array Int [Int]
-  , dst :: UArray Int Int
+  , dest :: UArray Int Int
   , cap :: IOUArray Int Int
   }
 
@@ -42,7 +41,7 @@ buildNetwork n links = do
       count = length arcs
       lists =
         accumArray (flip (:)) [] (0, n - 1) [(u, e) | (e, (u, _, _)) <- zip [0 ..] arcs]
-      dests = listArray (0, count - 1) [c | (_, _, c) <- arcs]
+      dests = listArray (0, count - 1) [v | (_, v, _) <- arcs]
   caps <- newListArray (0, count - 1) [c | (_, _, c) <- arcs]
   return (Network lists dests caps)
 
@@ -53,7 +52,7 @@ dfs net seen t v f
       writeArray seen v True
       try (adj net ! v)
  where
-  try [] = return 9
+  try [] = return 0
   try (e : es) = do
     let next = dest net U.! e
     done <- readArray seen next
@@ -68,6 +67,7 @@ dfs net seen t v f
             writeArray (cap net) e (c - got)
             back <- readArray (cap net) (e `xor` 1)
             writeArray (cap net) (e `xor` 1) (back + got)
+            return got
           else try es
 
 macFlow :: Network -> Int -> Int -> Int -> IO Int

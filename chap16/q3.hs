@@ -94,5 +94,5 @@ main = do
           [ ()
           | (u, v, _) <- edges
           , IntSet.member v sSide
-          , IntSet.member v tSide
+          , IntSet.member u tSide
           ]

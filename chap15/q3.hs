@@ -54,7 +54,7 @@ kruskal n sorted skip = do
 
   foldM step (0, 0, []) sorted
 
-getInt :: IO [Int]
+getInts :: IO [Int]
 getInts = map fst . mapMaybe BS.readInt . BS.words <$> BS.getLine
 
 getEdge :: IO Edge

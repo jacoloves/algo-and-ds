@@ -11,7 +11,7 @@ chmin arr i x = do
   cur <- readArray arr i
   when (cur > x) $ writeArray arr i x
 
-dpTable :: Int -> UArray Int int -> UArray Int Int
+dpTable :: Int -> UArray Int Int -> UArray Int Int
 dpTable n h = runSTUArray $ do
   dp <- newArray (0, n - 1) inf
   writeArray dp 0 0
@@ -26,3 +26,9 @@ dpTable n h = runSTUArray $ do
       chmin dp (i + 2) (cur + abs (h ! i - h ! (i + 2)))
 
   return dp
+
+main :: IO ()
+main = do
+  (n : rest) <- map read . words <$> getContents
+  let h = listArray (0, n - 1) (take n rest)
+  print (dpTable n h ! (n - 1))

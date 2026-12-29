@@ -32,5 +32,5 @@ int main() {
   long long ans = 0;
   for (int k = 0; k < 3; ++k)
     chmax(ans, dp[N][k]);
-  cout << and<< endl;
+  cout << ans << endl;
 }

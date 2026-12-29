@@ -45,7 +45,7 @@ int main() {
       int nh = h + DH[d];
       int nw = w + DW[d];
 
-      if (nh < 0 || nh >= H || nw >= w)
+      if (nh < 0 || nh >= H || nw < 0 || nw >= W)
         continue;
 
       int cost = (maze[nh][nw] == '#') ? 1 : 0;

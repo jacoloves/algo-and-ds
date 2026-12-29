@@ -12,7 +12,7 @@ struct UnionFind {
   int root(int x) {
     if (par[x] == -1)
       return x;
-    return par[x] = root(par[x])
+    return par[x] = root(par[x]);
   }
 
   bool unite(int x, int y) {
@@ -70,9 +70,9 @@ int main() {
   vector<int> order(M);
   iota(order.begin(), order.end(), 0);
   stable_sort(order.begin(), order.end(),
-              [&](int a, int b) { return edges[a].w < edges[b].w; })
+              [&](int a, int b) { return edges[a].w < edges[b].w; });
 
-      Result mst = kruskal(N, edges, order, -1);
+  Result mst = kruskal(N, edges, order, -1);
 
   vector<int> essential;
   for (int i : mst.used) {

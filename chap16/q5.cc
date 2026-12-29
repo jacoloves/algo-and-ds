@@ -52,7 +52,7 @@ int main() {
   for (int i = 0; i < H; ++i) {
     for (int j = 0; j < W; ++j) {
       if (board[i][j] != '.')
-        countinue;
+        continue;
 
       ++free_cells;
       int v = i * W + j;
@@ -64,8 +64,8 @@ int main() {
 
       add_edge(G, s, v);
       for (int d = 0; d < 4; ++d) {
-        int ni - i_ di[d], nj = j + dj[d];
-        if (ni < 0 || ni >= H || nj < 0 || jn >= W)
+        int ni = i + di[d], nj = j + dj[d];
+        if (ni < 0 || ni >= H || nj < 0 || nj >= W)
           continue;
         if (board[ni][nj] == '.')
           add_edge(G, v, ni * W + nj);

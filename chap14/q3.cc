@@ -27,7 +27,7 @@ int main() {
   que.push({s, 0});
 
   while (!que.empty()) {
-    outo[v, r] = que.front();
+    auto [v, r] = que.front();
     que.pop();
 
     int nr = (r + 1) % 3;

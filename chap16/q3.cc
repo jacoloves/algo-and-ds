@@ -48,7 +48,15 @@ void max_flow(Network &G, int s, int t) {
   }
 }
 
-void fro_s(const Network &G, vector<bool> &T, int v) {
+void from_s(const Network &G, vector<bool> &S, int v) {
+  S[v] = true;
+  for (auto &e : G[v]) {
+    if (!S[e.to] && e.cap > 0)
+      from_s(G, S, e.to);
+  }
+}
+
+void to_t(const Network &G, vector<bool> &T, int v) {
   T[v] = true;
   for (auto &e : G[v]) {
     if (!T[e.to] && G[e.to][e.rev].cap > 0)

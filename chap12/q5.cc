@@ -52,7 +52,7 @@ ll Solve(ll a, ll m) {
 
   ll p = Phi(m);
   ll y = Solve(a, p);
-  ll r = PowMod(y, y, m);
+  ll r = PowMod(a, y, m);
 
   ll g = gcd(m, p);
   ll q = p / g;

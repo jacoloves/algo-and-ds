@@ -2,7 +2,7 @@
 #include <vector>
 using namespace std;
 
-ina main() {
+int main() {
   int N, W;
   cin >> N >> W;
   vector<int> a(N);

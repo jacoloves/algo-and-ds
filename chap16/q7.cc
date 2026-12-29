@@ -13,7 +13,7 @@ void add_edge(Graph &G, int u, int v) {
   int iu = G[u].size();
   int iv = G[v].size();
   G[u].push_back({v, iv, 1});
-  G[v].push_back({u,iu,0)});
+  G[v].push_back({u, iu, 0});
 }
 
 bool dfs(Graph &G, vector<bool> &seen, int v, int t) {
@@ -65,7 +65,7 @@ int main() {
   }
 
   int flow = 0;
-  while (ture) {
+  while (true) {
     vector<bool> seen(H * W + 2, false);
     if (!dfs(G, seen, s, t))
       break;

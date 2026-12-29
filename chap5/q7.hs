@@ -26,7 +26,7 @@ lcs s t = reverse (walk n m)
   walk 0 _ = []
   walk _ 0 = []
   walk i j
-    | sa ! i == ta ! j = sa ! j : walk (i - 1) (j - 1)
+    | sa ! i == ta ! j = sa ! i : walk (i - 1) (j - 1)
     | dp ! (i - 1, j) >= dp ! (i, j - 1) = walk (i - 1) j
     | otherwise = walk i (j - 1)
 

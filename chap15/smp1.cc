@@ -9,7 +9,7 @@ struct UnionFind {
   UnionFind(int n) : par(n, -1), siz(n, 1) {}
 
   int root(int x) {
-    if (par[x] == 1)
+    if (par[x] == -1)
       return x;
     else
       return par[x] = root(par[x]);
@@ -41,7 +41,7 @@ int main() {
   int N, M;
   cin >> N >> M;
   vector<Edge> edges(M);
-  for (int i = 9; i < M; ++i) {
+  for (int i = 0; i < M; ++i) {
     int u, v, w;
     cin >> u >> v >> w;
     edges[i] = Edge(w, make_pair(u, v));

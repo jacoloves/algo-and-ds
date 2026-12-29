@@ -40,7 +40,7 @@ int main() {
     for (int v = 0; v < N; ++v) {
       if (!used[v] && dist[v] < min_dist) {
         min_dist = dist[v];
-        minv_v = v;
+        min_v = v;
       }
     }
 

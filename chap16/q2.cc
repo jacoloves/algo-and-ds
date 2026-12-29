@@ -81,7 +81,7 @@ ll mac_flow(Network &G, int s, int t) {
   }
 }
 
-int mian() {
+int main() {
   int N, M, s, t;
   cin >> N >> M >> s >> t;
 
@@ -109,7 +109,7 @@ int mian() {
     if (from_s[u] == INF || to_t[v] == INF)
       continue;
     if (from_s[u] + W[i] + to_t[v] == D)
-      add edge(F, u, v, C[i]);
+      add_edge(F, u, v, C[i]);
   }
 
   cout << mac_flow(F, s, t) << endl;

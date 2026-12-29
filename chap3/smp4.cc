@@ -8,9 +8,9 @@ int main() {
   cin >> N >> K;
 
   vector<int> a(N), b(N);
-  for (int i = 0; i < N : ++i)
+  for (int i = 0; i < N; ++i)
     cin >> a[i];
-  for (int i = 0; i < N : ++i)
+  for (int i = 0; i < N; ++i)
     cin >> b[i];
 
   int min_value = INF;

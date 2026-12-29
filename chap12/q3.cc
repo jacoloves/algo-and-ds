@@ -7,7 +7,7 @@ int main() {
   int N, K;
   cin >> N >> K;
 
-  priority_queue<long, long> small;
+  priority_queue<long long> small;
 
   for (int i = 0; i < N; ++i) {
     long long a;
@@ -16,10 +16,10 @@ int main() {
     small.push(a);
 
     if ((int)small.size() > K)
-      small.pop()
+      small.pop();
 
-              if ((int)small.size() == K) cout
-          << small.top() << "\n";
+    if ((int)small.size() == K)
+      cout << small.top() << "\n";
   }
 
   return 0;

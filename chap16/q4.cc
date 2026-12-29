@@ -56,7 +56,7 @@ int main() {
 
   for (int i = 0; i < N; ++i) {
     for (int j = 0; j < M; ++j) {
-      if (gcd(a[i], b[i]) > 1)
+      if (gcd(a[i], b[j]) > 1)
         add_edge(G, i, N + j);
     }
   }

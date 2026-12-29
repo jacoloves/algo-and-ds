@@ -15,7 +15,7 @@ int main() {
   while (iss >> token) {
     if (token == "+" || token == "-" || token == "*" || token == "/") {
       if (st.size() < 2) {
-        cout << "error: 演算子 " << toekn << " の前に数値が2つ必要です。"
+        cout << "error: 演算子 " << token << " の前に数値が2つ必要です。"
              << endl;
         return 1;
       }

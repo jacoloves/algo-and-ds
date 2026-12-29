@@ -30,7 +30,7 @@ unite uf x y = do
     else do
       sx <- readArray (siz uf) rx
       sy <- readArray (siz uf) ry
-      let (nig, small) = if sx < sy then (ry, rx) else (rx, ry)
+      let (big, small) = if sx < sy then (ry, rx) else (rx, ry)
       writeArray (par uf) small big
       writeArray (siz uf) big (sx + sy)
       return True

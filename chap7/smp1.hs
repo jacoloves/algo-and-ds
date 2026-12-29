@@ -11,7 +11,7 @@ countCoins x as = snd (foldl' step (x, 0) (zip value as))
    where
     add = min (rest `div` v) a
 
-  main :: IO ()
-  main = do
-    x : as <- map read . words <$> getContents
-    print (countCoins x (take 6 as))
+main :: IO ()
+main = do
+  x : as <- map read . words <$> getContents
+  print (countCoins x (take 6 as))

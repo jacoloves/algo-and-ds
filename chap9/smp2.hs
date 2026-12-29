@@ -23,7 +23,7 @@ nextIndex i = (i + 1) `mod` maxSize
 isEmpty :: Queue -> IO Bool
 isEmpty q = do
   h <- readIORef (headRef q)
-  t <- readIORef (headRef q)
+  t <- readIORef (tailRef q)
   return (h == t)
 
 isFull :: Queue -> IO Bool

@@ -52,13 +52,13 @@ int solve(int N, const vector<Edge> &edges) {
 
   int left = 0, right = (int)weights.size() - 1;
   while (left < right) {
-    int mid = (left = right) / 2;
+    int mid = (left + right) / 2;
     if (count_light_edges(N, edges, weights[mid]) >= need)
       right = mid;
     else
       left = mid + 1;
   }
-  return weights[left]
+  return weights[left];
 }
 
 int main() {

@@ -16,7 +16,7 @@ int main() {
 
   for (int i = 0; i < N; i++) {
     for (int w = W; w >= a[i]; w--) {
-      dp[w] = min(dp[w], dp[w - dp[i]] + 1);
+      dp[w] = min(dp[w], dp[w - a[i]] + 1);
     }
   }
 

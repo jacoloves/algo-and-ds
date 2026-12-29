@@ -38,11 +38,16 @@ int main() {
     cin >> p >> q;
     road.unite(p - 1, q - 1);
   }
+  for (int i = 0; i < L; ++i) {
+    int r, s;
+    cin >> r >> s;
+    rail.unite(r - 1, s - 1);
+  }
 
   vector<pair<int, int>> key(N);
   map<pair<int, int>, int> count;
 
-  for (int i = 0; i < N; ++I) {
+  for (int i = 0; i < N; ++i) {
     key[i] = {road.root(i), rail.root(i)};
     ++count[key[i]];
   }
@@ -50,7 +55,7 @@ int main() {
   for (int i = 0; i < N; ++i) {
     if (i > 0)
       cout << " ";
-    cout << count[key[i]]
+    cout << count[key[i]];
   }
   cout << endl;
 

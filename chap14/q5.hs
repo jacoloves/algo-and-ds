@@ -1,5 +1,5 @@
 import Data.Array.IO (IOUArray, newArray, readArray, writeArray)
-import Data.Sequence (Seq (Empty, (:<|)), (|>))
+import Data.Sequence (Seq (Empty, (:<|)), (<|), (|>))
 import Data.Sequence qualified as Seq
 
 type Dist = IOUArray Int Int

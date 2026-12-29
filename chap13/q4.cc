@@ -34,6 +34,7 @@ int main() {
   queue<pair<int, int>> que;
 
   dist[sh][sw] = 0;
+  que.push({sh, sw});
 
   while (!que.empty()) {
     auto [h, w] = que.front();
@@ -44,7 +45,7 @@ int main() {
       int nw = w + DW[d];
 
       if (nh < 0 || nh >= H || nw < 0 || nw >= W)
-        cotinue;
+        continue;
       if (maze[nh][nw] == '#')
         continue;
       if (dist[nh][nw] != -1)
@@ -55,13 +56,13 @@ int main() {
     }
   }
 
-  count << dist[gh][gw] << endl;
+  cout << dist[gh][gw] << endl;
   if (dist[gh][gw] == -1)
     return 0;
 
   int h = gh, w = gw;
   while (dist[h][w] > 0) {
-    for (ind d = 0; d < 4; ++d) {
+    for (int d = 0; d < 4; ++d) {
       int ph = h + DH[d];
       int pw = w + DW[d];
 
@@ -71,7 +72,7 @@ int main() {
         continue;
 
       h = ph;
-      w - pw;
+      w = pw;
       break;
     }
 

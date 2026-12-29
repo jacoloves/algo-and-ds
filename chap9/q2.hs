@@ -5,7 +5,7 @@ type State = ([Int], [(Int, Int)])
 step :: State -> (Int, Char) -> Either String State
 step (opens, pairs) (i, '(') = Right (i : opens, pairs)
 step (j : rest, pairs) (i, ')') = Right (rest, (j, i) : pairs)
-step ([], _) (i, ')') = Left (show i ++ "<D-c> 文字目の ')' に対応する '(' がありません。")
+step ([], _) (i, ')') = Left (show i ++ " 文字目の ')' に対応する '(' がありません。")
 step _ (i, c) = Left (show i ++ " 文字目に括弧でない文字があります: " ++ [c])
 
 matchParens :: String -> Either String [(Int, Int)]

@@ -60,7 +60,8 @@ int main() {
   for (int i = 0; i < (int)cycle.size(); ++i) {
     if (i > 0)
       cout << " -> ";
-    cout << endl;
-    return 0;
+    cout << cycle[i];
   }
+  cout << endl;
+  return 0;
 }

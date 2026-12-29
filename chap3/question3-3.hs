@@ -9,6 +9,6 @@ step (m1, m2) x
 main :: IO ()
 main = do
   n : rest <- map read . words <$> getContents :: IO [Int]
-  x : v : zd <- return (take n rest)
+  x : y : zs <- return (take n rest)
   let (_, second) = foldl' step (min x y, max x y) zs
   print second

@@ -53,5 +53,5 @@ int main() {
   }
 
   cout << (is_bipartite ? "Yes" : "No") << endl;
-  return 0
+  return 0;
 }

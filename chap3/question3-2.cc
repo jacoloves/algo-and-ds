@@ -1,6 +1,6 @@
 #include <iostream>
 #include <vector>
-usin namespace std;
+using namespace std;
 
 int main() {
   int N, v;
@@ -15,5 +15,5 @@ int main() {
       ++count;
   }
 
-  count << count << endl;
+  cout << count << endl;
 }

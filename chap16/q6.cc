@@ -64,7 +64,7 @@ int main() {
     cin >> a;
     if (a > 0) {
       positive_sum += a;
-      add_edge(G, i, t, a)
+      add_edge(G, i, t, a);
     } else {
       add_edge(G, s, i, -a);
     }

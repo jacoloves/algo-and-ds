@@ -37,7 +37,7 @@ main = do
   [n] <- getInts
   edges <- replicateM (n-1) getPair
   let g = buildGraph n edges
-    root = 0
+      root = 0
 
   depth <- newArray (0,n-1) 0
   size <- newArray (0,n-1) 0

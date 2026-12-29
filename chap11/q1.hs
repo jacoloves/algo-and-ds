@@ -1,5 +1,4 @@
-import COntrol.Monad (filterM, forM_, replicateM, when)
-import Control.Monad (filterM, replicateM)
+import Control.Monad (filterM, forM_, replicateM, when)
 import Data.Array.IO (IOUArray, newArray, readArray, writeArray)
 
 data UnionFind = UnionFind
@@ -51,11 +50,11 @@ getEdge = do
 
 main :: IO ()
 main = do
-  [n, m] <- a getInts
+  [n, m] <- getInts
   edges <- replicateM m getEdge
   let indexed = zip [0 ..] edges
 
-  bridegs <- filterM (\(i, _) -> isBridge n indexed i) indexed
+  bridges <- filterM (\(i, _) -> isBridge n indexed i) indexed
 
   print (length bridges)
 

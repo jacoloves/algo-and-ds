@@ -44,12 +44,12 @@ int main() {
   for (int i = 0; i < M; ++i) {
     UnionFind uf(N);
 
-    for (int j = 0; i < M; ++j) {
+    for (int j = 0; j < M; ++j) {
       if (j != i)
         uf.unite(edges[j].first, edges[j].second);
     }
 
-    if (uf.size(0) !+N)
+    if (uf.size(0) != N)
       bridges.push_back(edges[i]);
   }
 

@@ -6,7 +6,7 @@ using namespace std;
 int main() {
   int N;
   long long M;
-  cin > N >> M;
+  cin >> N >> M;
   vector<long long> a(N);
   for (int i = 0; i < N; i++)
     cin >> a[i];

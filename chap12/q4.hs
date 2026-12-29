@@ -26,7 +26,7 @@ select k xs
   e = length (filter (== pivot) xs)
 
 main :: IO ()
-maind = do
+main = do
   [n, k] <- map read . words <$> getLine
   xs <- take n . map read . words <$> getLine
   print (select (k - 1) xs)

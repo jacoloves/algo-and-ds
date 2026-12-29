@@ -12,7 +12,7 @@ struct UnionFind {
   int root(int x) {
     if (par[x] == -1)
       return x;
-    return par[x] = root(par[x]) :
+    return par[x] = root(par[x]);
   }
 
   bool unite(int x, int y) {

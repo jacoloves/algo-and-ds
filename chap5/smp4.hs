@@ -12,8 +12,8 @@ main = do
     h :: Array Int Int
     h = listArray (0, n - 1) (take n rest)
 
-    memo :: Array Int INt
-    h = listArray (0, n - 1) (map go [0 .. n - 1])
+    memo :: Array Int Int
+    memo = listArray (0, n - 1) (map go [0 .. n - 1])
 
     go 0 = 0
     go i = foldl' min inf candidates
